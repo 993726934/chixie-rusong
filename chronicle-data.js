@@ -8,9 +8,12 @@ window.CHRONICLE_DATA = {
   {id:'place-qinghe-county',name:'清河县',x:56,y:40,region:'43,36 48,16 65,13 73,36 66,61 48,57'},
   {id:'place-yaojia',name:'药家部山匪',x:29,y:22,region:'8,8 35,5 48,16 43,36 23,35 7,46'},
   {id:'place-linhe',name:'临河州',x:79,y:53,region:'73,36 94,28 96,67 69,88 66,61'},
-  {id:'place-capital',name:'京都',x:83,y:17,region:'65,13 81,3 95,8 94,28 73,36'}
+  {id:'place-capital',name:'京都',x:83,y:17,region:'65,13 81,3 95,8 94,28 73,36'},
+  {id:'place-shijia',name:'石家部',x:12,y:43,region:'3,32 21,33 25,50 5,55',description:'秦陇驿道上的边寨，清河来人首次抵达时寨中正有急事。'},
+  {id:'place-qingshui',name:'清水县',x:49,y:17,region:'43,9 56,8 60,25 45,27',description:'一行人到秦州之前在此歇脚，县尉出城迎接。'},
+  {id:'place-qinzhou',name:'秦州',x:79,y:79,region:'70,69 91,70 94,90 73,92',description:'一行人先到城外官马场，再进城落脚。'}
  ],
- routes:[['place-valley','place-qinghe-village'],['place-qinghe-village','place-longcheng'],['place-longcheng','place-qinghe-county'],['place-qinghe-county','place-yaojia'],['place-yaojia','place-linhe'],['place-linhe','place-capital']],
+ routes:[['place-valley','place-qinghe-village'],['place-qinghe-village','place-longcheng'],['place-longcheng','place-qinghe-county'],['place-qinghe-county','place-yaojia'],['place-yaojia','place-linhe'],['place-linhe','place-capital'],['place-qinghe-village','place-shijia'],['place-shijia','place-yaojia'],['place-shijia','place-qingshui'],['place-qingshui','place-qinzhou']],
  achievements:[
   {id:'tech-hand-crossbow',category:'technology',people:['马振邦'],name:'手弩',description:'第一次完成手弩的制作与验证。'},
   {id:'tech-qinghe-crossbow',category:'technology',name:'清河弩',description:'清河弩成为可使用的成果。'},
@@ -35,7 +38,14 @@ window.CHRONICLE_DATA = {
   {id:'person-xu-sanhuai',name:'许三槐',location:'无名山谷 · 林间半坡',description:'四十来岁的山中猎户，背猎弓、带杂物篓，手提砍山刀。'},
   {id:'person-lier',name:'里尔',location:'无名山谷 · 右侧半坡',description:'羌人少年，背长弓、腰侧悬刀，人一现身便已搭箭。'},
   {id:'person-zhou-houde',name:'周厚德',location:'清河村 · 村口',description:'清河村里正。战后点人、救火、安置伤者，替全村向救命之人行礼。'},
-  {id:'person-qiaoniang',name:'巧娘',location:'清河村 · 许家正屋',description:'清河村的小娘子，穿洗得发白的青布衣裙，在许家帮忙递布巾、添热汤。'}
+  {id:'person-qiaoniang',name:'巧娘',location:'清河村 · 许家正屋',description:'清河村的小娘子，穿洗得发白的青布衣裙，在许家帮忙递布巾、添热汤。'},
+  {id:'person-di-shen',name:'狄申',location:'陇城县 · 书铺外',description:'听掌柜谈起清河来的读书人，往木器铺走去。'},
+  {id:'person-li-kui',name:'李奎',location:'秦陇驿道',description:'在路上拦住清河一行并报上姓名。'},
+  {id:'person-ba-dulu',name:'拔都鲁',location:'石家部 · 寨门',description:'石家部巡检，代表寨中上下向清河来人道谢。'},
+  {id:'person-qu-yi',name:'曲义',location:'石家部 · 寨门',description:'石家部里正，与拔都鲁一起来向清河来人道谢。'},
+  {id:'person-zhao-chengyi',name:'赵承毅',location:'清水县 · 城外官道',description:'清水县县尉，奉知县之命出城相迎。'},
+  {id:'person-liu-wenjun',name:'刘文俊',location:'清水县 · 酒楼',description:'清水县知县，在楼梯口亲自迎接来客。'},
+  {id:'person-qin-hongying',name:'秦红缨',location:'秦州 · 街市',description:'林昭从她身前木牌上的字得知姓名和葬母之事。'}
  ],
  relationships:[
   {id:'relation-xie-lin',from:'person-xie',to:'person-lin',name:'队员与队长',description:'谢长风打算上前查看林昭，听到队长的命令后停下。'},
@@ -46,7 +56,9 @@ window.CHRONICLE_DATA = {
   {id:'relation-xu-qinghe',from:'person-xu-sanhuai',to:'person-xu-qinghe',name:'父女',description:'许三槐把许青禾往前带了带，报过名字后又很快护回身后。'},
   {id:'relation-xu-lier',from:'person-xu-sanhuai',to:'person-lier',name:'师徒 · 弓猎',description:'里尔是羌人，跟着许三槐学了几年弓猎。'},
   {id:'relation-qinghe-chen',from:'person-xu-qinghe',to:'person-chen',name:'救治 · 得力帮手',description:'祠堂里，许青禾把陈素定下的规矩接着往下使，端水、递布、记人、喊人。'},
-  {id:'relation-xie-qiaoniang',from:'person-xie',to:'person-qiaoniang',name:'救命之恩',description:'谢长风在清河村救下巧娘；巧娘爹娘后来当众提起这份恩情。'}
+  {id:'relation-xie-qiaoniang',from:'person-xie',to:'person-qiaoniang',name:'救命之恩',description:'谢长风在清河村救下巧娘；巧娘爹娘后来当众提起这份恩情。'},
+  {id:'relation-di-wang',from:'person-di-shen',to:'person-wang',name:'受邀谈书',description:'狄申买下摇椅之后，又邀王浩川到茶楼坐坐。'},
+  {id:'relation-ba-lin',from:'person-ba-dulu',to:'person-lin',name:'认作兄弟',description:'拔都鲁以随身旧剑相赠，林昭答应认作兄弟。'}
  ],
  triggers:[
   {id:'ch01-valley-contact',chapter:'ch01',anchor:'军车是斜着倒扣在山谷里的。',unlocks:['place-valley'],source:'第一章 · 被扔进的世界'},
@@ -67,6 +79,21 @@ window.CHRONICLE_DATA = {
   {id:'ch07-qiaoniang',chapter:'ch07',anchor:'那小娘子低着头，声音仍轻：“巧娘。”',unlocks:['person-qiaoniang'],source:'第七章 · 巧娘'},
   {id:'ch08-qinghe-chen',chapter:'ch08',anchor:'许青禾这会儿已忙得满头都是汗，却不见半点慌乱，端水、递布、记人、喊人，竟俨然成了陈素跟前最得力的帮手。',unlocks:['relation-qinghe-chen'],source:'第八章 · 小医所'},
   {id:'ch09-longcheng',chapter:'ch09',anchor:'林昭却没就着这句话往下说，只看了一眼院中那些马和甲，忽然问道：“周里正，为何到了这般时候，陇城县的兵还没到？”',unlocks:['place-longcheng'],source:'第九章 · 县里不会来'},
-  {id:'ch10-xie-qiaoniang',chapter:'ch10',anchor:'巧娘她爹咳了一声，脸都涨得有些红了，还是低声道：“谢公子，您救了巧娘的命，俺们一家都记着。若不是您，她如今……她如今人也就没了。”',unlocks:['relation-xie-qiaoniang'],source:'第十章 · 巧娘她爹娘'}
+  {id:'ch10-xie-qiaoniang',chapter:'ch10',anchor:'巧娘她爹咳了一声，脸都涨得有些红了，还是低声道：“谢公子，您救了巧娘的命，俺们一家都记着。若不是您，她如今……她如今人也就没了。”',unlocks:['relation-xie-qiaoniang'],source:'第十章 · 巧娘她爹娘'},
+  {id:'ch16-di-shen',chapter:'ch16',anchor:'而就在不远处，狄申也正从书铺中缓步出来。',unlocks:['person-di-shen'],source:'第十六章 · 木器铺前围观'},
+  {id:'ch16-di-wang',chapter:'ch16',anchor:'狄申却像只是随手买下了一件合意之物，起身后只又看了王浩川一眼，目光在他怀里的《论语》上略停了停，这才温声道：“我见你方才街边读书，颇有几分静气。若不嫌叨扰，便随我去前头茶楼坐一坐，如何？”',unlocks:['relation-di-wang'],source:'第十六章 · 八贯与邀茶'},
+  {id:'ch18-first-hand-crossbow',chapter:'ch18',anchor:'林昭点头道：“村里几个人一起琢磨的。”',unlocks:['tech-hand-crossbow'],source:'第十八章 · 从手弩到面巾'},
+  {id:'ch20-li-kui',chapter:'ch20',anchor:'那汉子一听，立时把刀往地上一顿，闷声道：“在下李奎。”',unlocks:['person-li-kui'],source:'第二十章 · 在下李奎'},
+  {id:'ch22-shijia',chapter:'ch22',anchor:'石家部到了。',unlocks:['place-shijia'],source:'第二十二章 · 急赶至寨外'},
+  {id:'ch22-yaojia',chapter:'ch22',anchor:'李奎脸色发沉，忽然低声道：“是药家部。”',unlocks:['place-yaojia'],source:'第二十二章 · 认出药家部'},
+  {id:'ch23-ba-dulu',chapter:'ch23',anchor:'“俺石家部巡检，拔都鲁。”他声音低沉，“今夜若不是诸位从侧后杀进来，石家部怕是已经没了。俺先替寨里上下谢过诸位。”',unlocks:['person-ba-dulu'],source:'第二十三章 · 寨门前通名'},
+  {id:'ch23-qu-yi',chapter:'ch23',anchor:'旁边那汉人也拱手道：“在下是石家部里正曲义。今夜诸位仗义出手，救我石家部于大难，此恩此义永不敢忘。',unlocks:['person-qu-yi'],source:'第二十三章 · 寨门前通名'},
+  {id:'ch26-ba-lin',chapter:'ch26',anchor:'林昭点头：“认。”',unlocks:['relation-ba-lin'],source:'第二十六章 · 以旧剑认兄弟'},
+  {id:'ch27-zhao-chengyi',chapter:'ch27',anchor:'那人道：“在下清水县县尉，赵承毅。”',unlocks:['person-zhao-chengyi'],source:'第二十七章 · 县尉出城相迎'},
+  {id:'ch27-lin-shetou',chapter:'ch27',anchor:'林昭闻言，神色微动，当即拱手更深了些：“小民不过乡间社头，怎敢劳县尉亲迎。”',unlocks:['career-lin-shetou'],source:'第二十七章 · 县尉出城相迎'},
+  {id:'ch27-qingshui',chapter:'ch27',anchor:'一行人进城之后，赵承毅果然先将他们安置进了县驿。人、马、货都安排得井井有条，连那四十二匹马也另拨了地方圈起来，又专门叫了人送来草料饮水，显见不是仓促起意，而是早有准备。',unlocks:['place-qingshui'],source:'第二十七章 · 驿站灯火'},
+  {id:'ch28-liu-wenjun',chapter:'ch28',anchor:'那人四十上下，一身青色官袍，面容清癯，留着三缕长须，正是清水县知县刘文俊。此刻他竟未端坐堂上，而是亲自站在楼梯口候着，一见林昭上来，便笑着迎了两步，伸手便去拉林昭的手。',unlocks:['person-liu-wenjun'],source:'第二十八章 · 楼梯口的东道'},
+  {id:'ch29-qinzhou',chapter:'ch29',anchor:'林昭勒住缰绳，眯眼打量着这座大宋西北的门户。他没有急着进城，而是带着众人直奔城东郊的官马场。',unlocks:['place-qinzhou'],source:'第二十九章 · 望见州城'},
+  {id:'ch30-qin-hongying',chapter:'ch30',anchor:'“秦家秦红缨，三十贯卖身葬母”',unlocks:['person-qin-hongying'],source:'第三十章 · 人群中央的姑娘'}
  ]
 };

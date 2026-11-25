@@ -92,12 +92,24 @@ if(nextChapterLabel&&nextChapter?.status==='ready'){
  link.href=new URL(nextChapter.url,window.LIBRARY_ROOT).href;
  link.textContent=`下一章 · ${nextChapter.title} →`;
  nextChapterLabel.replaceChildren(link);
+ const hint=document.querySelector('#ending .sound-hint');
+ if(hint?.textContent.includes('尚未开放'))hint.textContent=`${chapterLabel}完 · 下一章已开放`;
 }
 $('directory').onclick=()=>{$('scene-dialog').showModal();};
 document.querySelectorAll('.close').forEach(b=>b.onclick=()=>b.closest('dialog').close());document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();}}));
 const details=window.INTERACTIONS;
 inspect.onclick=e=>{
  e.preventDefault();voice.pause();
+ const current=pages[page];
+ if(current.interaction.type==='passage'){
+  $('detail-title').textContent='本段原文';
+  $('detail-tag').textContent='PASSAGE / 阅读札记';
+  const quote=document.createElement('p');
+  quote.textContent=current.paragraphs[current.interaction.paragraph];
+  $('detail-body').replaceChildren(quote);
+  $('detail-dialog').showModal();
+  return;
+ }
  const i=pages[page].scene;const [title,html,type]=details[i];
  $('detail-title').textContent=title;$('detail-body').innerHTML=html;
  $('detail-tag').textContent=`FIELD NOTES / ${String(i+1).padStart(2,'0')}`;
