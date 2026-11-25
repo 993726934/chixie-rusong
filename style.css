@@ -33,3 +33,10 @@ body.sound-collapsed #reader,body.sound-collapsed #ending{padding-bottom:90px}
 body.sound-collapsed #toast{bottom:80px}
 @media(max-width:1100px) and (min-width:801px){#reader{gap:24px;padding-left:4vw;padding-right:3vw}.scene-marker{display:none}.scene-rail{flex-basis:220px;padding-left:15px}.audio-controls{gap:12px}.volume-label{display:none}}
 @media(max-width:800px){#reader{padding:35px 6vw 165px;gap:18px}.scene-rail{display:none}.page-nav .primary{min-width:0;flex:1;font-size:12px;padding:15px 9px}.page-nav{gap:10px}.page-nav #page-counter{font-size:10px;white-space:nowrap}#soundbar{gap:9px;padding:12px 5vw}#sound-toggle{margin-left:auto;font-size:10px;padding:7px 9px}#progress-label{margin-left:0;font-size:9px;letter-spacing:0}#soundbar.collapsed{min-height:55px}.audio-controls{gap:10px}#passage #inspect{font-size:13px;padding:5px 7px}.sound-name{gap:8px}.chapter-scenes{padding-left:10px}body.sound-collapsed #reader{padding-bottom:95px}}
+
+/* Reviewed interaction widgets: tally + choice (chapters 03–10). */
+#detail-body .choice-row{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+#detail-body .choice-row button{min-width:132px;text-align:left;padding:12px 16px}
+#detail-body .tally-list{margin:18px 0;padding-left:22px}
+#detail-body p[aria-live]{color:var(--gold);min-height:1.8em;letter-spacing:1px;font-size:12px}
+@media(max-width:800px){#detail-body .choice-row button{flex:1 1 42%;min-width:0;font-size:12px;padding:12px 10px}}
