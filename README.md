@@ -1,32 +1,51 @@
-# 持械入宋 · 第一章沉浸式试验
+# 持械入宋 · 沉浸式章节阅读
 
-打开 index.html 即可阅读，也可运行 `node tools/serve.mjs` 后访问 http://127.0.0.1:4173 。
+打开根目录 `index.html` 即可读第一章；运行 `node tools/serve.mjs` 后访问 <http://127.0.0.1:4173> 可浏览已开放的全部章节。
 
-完整保留用户提供的第一章 116 段原文，拆成八幕、21 个节拍。场景标题与探索说明为体验编排；正文不删节。画面为原创矢量雾谷，配乐为浏览器实时合成的五声音阶与风声。旁白使用 Windows 已安装的 Microsoft Huihui Desktop 中文合成语音，音频随站点发布，不依赖访客语音库，不调用外部付费服务。
+现已开放第一至第八十九章：根目录为第一章，`chapters/ch02`—`chapters/ch89` 为第二至第八十九章；第九十章起列为待开放。各章完整保留用户提供的原文，按地点、人物状态、事件目标与情绪变化拆幕，再按段落边界切成阅读节拍。场景标题、地点说明与探索内容是体验编排，正文不删节、不改写。画面为原创矢量山谷，配乐为浏览器实时合成的五声音阶与风声。
 
-点击“走入雾谷”开启配乐；“旁白”独立启动朗读；连播默认开启，读完一段自动进入下一段。左右方向键翻段，空格暂停或播放旁白。探索详情会暂停旁白，关闭后点击旁白继续。切到后台自动暂停声音。音量滑块控制配乐，旁白播放时配乐自动降低。浏览器本地保存当前阅读位置。
+第一、二章附中文合成旁白。第三至第十章为无旁白版，页面隐藏旁白、语速和连播控件，保留场景配乐、互动与收藏。声音设置见 [制作与发布规范](制作与发布规范.md) 第 13 节。
+
+## 阅读与玩法
+
+点击「走入…」开启配乐；用「继续／前一段」翻段，左右方向键亦可翻段。正文旁的金色下划线链接紧跟相关原文段落，点开可查看场景详情、逐项清点或名词释义；打开详情会暂停旁白（无旁白章节不受影响）。底部声音控制可展开／收起，不改变正在播放的声音。浏览器按 `rusong-page-章节ID` 分别保存各章进度。
+
+顶部三个入口分别是「剧情地图」「历史成就」「人物关系」：读到核验过的完整原文段落才解锁地点、成果与档案，记录保存在浏览器本地，不跨设备同步。第一至第八十九章逐步点亮剧情地点、人物关系、经核实的技术成果与正式任职。人物档案与关系随首次出场、关系证据逐条开放。事件依据见 [玩法事件编排表](玩法事件编排表.md)。
+
+## 文件结构
+
+```text
+index.html / story.js / interactions.js / assets/   第一章（含旁白）
+chapters/ch02/                                      第二章（含旁白）
+chapters/ch03/ … ch89/                              第三至第八十九章（无旁白）
+app.js / style.css / library.js                     共用阅读行为、视觉与章目录
+chronicle-data.js / chronicle-core.js / chronicle.js / chronicle.css   地图、成就、人物关系
+tools/chapter-config.mjs                            第三至第十章幕表与互动内容
+tools/chapter-config-11-30.mjs                     第十一至第三十章幕表
+tools/chapter-config-31-89.mjs                     第三十一至第八十九章幕表与札记
+tools/chapter-template.html                         章节页面模板
+tools/prepare-chapters.mjs                          统一章节生成器
+tools/validate.mjs / check-chronicle.mjs / visual-check.mjs   数据与布局校验
+```
+
+## 校验与预览
+
+```bash
+node --check app.js
+node tools/validate.mjs
+node tools/check-chronicle.mjs
+node tools/serve.mjs                 # http://127.0.0.1:4173
+node tools/visual-check.mjs          # 需本机 Edge；桌面与 390px 手机截图
+```
+
+`tools/prepare.mjs` 与 `tools/prepare-ch02.mjs` 分别是第一、二章专用生成器，不要用来覆盖其他章节。第三至第十章改 `tools/chapter-config.mjs` 后运行 `node tools/prepare-chapters.mjs` 重新生成；默认不生成任何 WAV，加 `--narration-manifest` 才输出旁白清单。`tools/anchor-review.json` 记录每个节拍的互动锚点，供制作人员人工复查。
+
+本次制作与逐项验收结果见 [制作与验收记录](制作与验收记录.md)。
 
 ## GitHub Pages
 
-仓库默认分支 main。将这些文件提交到仓库，在 Settings → Pages → Source 选择 GitHub Actions，附带的 .github/workflows/pages.yml 会发布纯静态网页。使用相对资源路径，支持 github.io/repository/ 子目录，无构建依赖。
+仓库默认分支 main，Settings → Pages → Source 选择 GitHub Actions，`.github/workflows/pages.yml` 会发布纯静态网页；工作流已包含 `chapters/`。资源使用相对路径，支持 `github.io/repository/` 子目录，无构建依赖。正式网址：<https://993726934.github.io/chixie-rusong/>。
 
-只发布第一章和站点资源，不上传完整小说源文件。部署是否完成以 GitHub Actions 成功及公开网址可访问为准。
+第 1–89 章已公开上线。第 11–30 章采用无旁白沉浸版，详见 [第 11–30 章制作验收记录](第11至30章制作验收记录.md)；第 31–89 章见 [第 31–89 章制作验收记录](第31至89章制作验收记录.md)。发布内容包括成品网页及其所需资源，原始 TXT 与旁白生成清单仅在本地维护。
 
-## 内容与音频维护
-
-后续章节按 [制作与发布规范](制作与发布规范.md) 执行，包含目录结构、拆幕、互动锚点、音频、验收与发布回退流程。运行 `node tools/validate.mjs` 检查第一章完整性与资源。
-
-互动入口紧跟相关正文，以金色下划线链接显示；翻段按钮统一黄底。底部声音控制可展开／收起，不改变播放状态。桌面右侧与手机目录均为“章节 → 场景”两级结构；第二至第四章仅预留标题，尚未开放。
-
-`node tools/prepare.mjs` 从 chapter-one.txt 重新生成 story.js 和 tools/narration.json。
-Windows PowerShell 7 运行 `./tools/narrate.ps1` 可重新生成全部 WAV 音频，需要能访问系统已安装的中文语音。
-
-第一章原作版权归相应权利人。本项目未为原文新增开放许可。
-
-## 地图与历史成就
-
-顶部入口打开迷雾地图及科技／官职两类成就。阅读到核验过的事件段落才会解锁，本地保存收藏；第一章目前只解锁无名山谷，不授予后续科技与官职成就。后续地点和成就已预留，锁定名称对读者隐藏。
-
-玩法数据在 `chronicle-data.js`，规则在 `chronicle-core.js`；运行 `node tools/check-chronicle.mjs` 检查解锁、存档与跨章边界。后续接入参照 [玩法事件编排表](玩法事件编排表.md) 和制作规范第 11 节。编排表包含后文线索，仅供制作维护。
-
-成就可按五位主角筛选。“人物关系”随首次出场解锁人物介绍、地点和图谱。关系事件出现且双方都已出场后才显示连线。制作规则见制作规范第 12 节。
+第一章原作版权归相应权利人。本项目未为原文新增开放许可。旁白使用 Windows 已安装的 Microsoft Huihui Desktop 中文合成语音，不是真人录音。

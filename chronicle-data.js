@@ -16,7 +16,7 @@ window.CHRONICLE_DATA = {
  routes:[['place-valley','place-qinghe-village'],['place-qinghe-village','place-longcheng'],['place-longcheng','place-qinghe-county'],['place-qinghe-county','place-yaojia'],['place-yaojia','place-linhe'],['place-linhe','place-capital'],['place-qinghe-village','place-shijia'],['place-shijia','place-yaojia'],['place-shijia','place-qingshui'],['place-qingshui','place-qinzhou']],
  achievements:[
   {id:'tech-hand-crossbow',category:'technology',people:['马振邦'],name:'手弩',description:'第一次完成手弩的制作与验证。'},
-  {id:'tech-qinghe-crossbow',category:'technology',name:'清河弩',description:'清河弩成为可使用的成果。'},
+  {id:'tech-qinghe-crossbow',category:'technology',people:['马振邦'],name:'清河弩',description:'新弩制成并经林昭确认达到可用程度。'},
   {id:'tech-grenade',category:'technology',name:'手榴弹',description:'第一次完成本地研制的手榴弹。'},
   {id:'tech-light-artillery',category:'technology',name:'轻型火炮',description:'轻型火炮首次制成并投入使用。'},
   {id:'tech-folangji',category:'technology',name:'佛朗基炮',description:'佛朗基炮首次研制成功。'},
@@ -26,7 +26,9 @@ window.CHRONICLE_DATA = {
   {id:'career-lin-jinglue',category:'career',person:'林昭',name:'五品经略使',description:'林昭晋升至经略使这一阶段。'},
   {id:'career-wang-jinshi',category:'career',person:'王浩川',name:'进士出身',description:'王浩川取得进士出身。'},
   {id:'career-wang-zhubu',category:'career',person:'王浩川',name:'宗正寺主簿',description:'王浩川正式受任宗正寺主簿。'},
-  {id:'career-wang-tongpan',category:'career',person:'王浩川',name:'六品通判',description:'王浩川晋升至通判这一阶段。'}
+  {id:'career-wang-tongpan',category:'career',person:'王浩川',name:'六品通判',description:'王浩川晋升至通判这一阶段。'},
+  {id:'career-lin-monitor',category:'career',person:'林昭',name:'兵马监押',description:'州里明文维持林昭的兵马监押职权。'},
+  {id:'career-zhou-fujun',category:'career',person:'周厚德',name:'进武副尉',description:'朝廷授予周厚德进武副尉，乡邻开始称他为周尉公。'}
  ],
  characters:[
   {id:'person-lin',name:'林昭',protagonist:true,location:'无名山谷 · 军车驾驶室',description:'队长。翻车后从变形的驾驶室撑了出来。'},
@@ -45,7 +47,15 @@ window.CHRONICLE_DATA = {
   {id:'person-qu-yi',name:'曲义',location:'石家部 · 寨门',description:'石家部里正，与拔都鲁一起来向清河来人道谢。'},
   {id:'person-zhao-chengyi',name:'赵承毅',location:'清水县 · 城外官道',description:'清水县县尉，奉知县之命出城相迎。'},
   {id:'person-liu-wenjun',name:'刘文俊',location:'清水县 · 酒楼',description:'清水县知县，在楼梯口亲自迎接来客。'},
-  {id:'person-qin-hongying',name:'秦红缨',location:'秦州 · 街市',description:'林昭从她身前木牌上的字得知姓名和葬母之事。'}
+  {id:'person-qin-hongying',name:'秦红缨',location:'秦州 · 街市',description:'林昭从她身前木牌上的字得知姓名和葬母之事。'},
+  {id:'person-liao-zhong',name:'廖仲',location:'清水县以东 · 官道',description:'清水堡巡检，与赵承毅一同赶到受袭现场。'},
+  {id:'person-zhong-shili',name:'种洌',location:'秦州 · 种府',description:'种府中人，迎接刚从秦州归来的林昭，并与他商议秦家一事。'},
+  {id:'person-zhong-shizhong',name:'种师中',location:'德顺军 · 军帐',description:'德顺军主帅，听取边地消息后判断事态可能正在扩大。'},
+  {id:'person-zhao-yi',name:'赵义',location:'陇城县 · 兵马监押厅',description:'厢军一营都指挥使，向新任监押介绍营中现状。'},
+  {id:'person-liu-changshun',name:'刘长顺',location:'陇城县 · 兵马监押厅',description:'厢军三营都指挥使，参与商议军中整顿。'},
+  {id:'person-wang-fulin',name:'王福临',location:'陇城县 · 兵马监押厅',description:'监押厅书吏，负责文书与账目。'},
+  {id:'person-feng-huchen',name:'冯虎臣',location:'陇城县 · 兵马监押厅',description:'军械吏，负责营中军械库房出入。'},
+  {id:'person-liu-houfu',name:'刘厚福',location:'陇城县 · 兵马监押厅',description:'粮草吏，负责营中粮饷发放与日常调度。'}
  ],
  relationships:[
   {id:'relation-xie-lin',from:'person-xie',to:'person-lin',name:'队员与队长',description:'谢长风打算上前查看林昭，听到队长的命令后停下。'},
@@ -58,7 +68,9 @@ window.CHRONICLE_DATA = {
   {id:'relation-qinghe-chen',from:'person-xu-qinghe',to:'person-chen',name:'救治 · 得力帮手',description:'祠堂里，许青禾把陈素定下的规矩接着往下使，端水、递布、记人、喊人。'},
   {id:'relation-xie-qiaoniang',from:'person-xie',to:'person-qiaoniang',name:'救命之恩',description:'谢长风在清河村救下巧娘；巧娘爹娘后来当众提起这份恩情。'},
   {id:'relation-di-wang',from:'person-di-shen',to:'person-wang',name:'受邀谈书',description:'狄申买下摇椅之后，又邀王浩川到茶楼坐坐。'},
-  {id:'relation-ba-lin',from:'person-ba-dulu',to:'person-lin',name:'认作兄弟',description:'拔都鲁以随身旧剑相赠，林昭答应认作兄弟。'}
+  {id:'relation-ba-lin',from:'person-ba-dulu',to:'person-lin',name:'认作兄弟',description:'拔都鲁以随身旧剑相赠，林昭答应认作兄弟。'},
+  {id:'relation-lin-zhong-shili',from:'person-lin',to:'person-zhong-shili',name:'互信与相助',description:'林昭登门与种洌商议秦州局势，种洌愿意共同核实并处理后续。'},
+  {id:'relation-lin-zhong-shizhong',from:'person-lin',to:'person-zhong-shizhong',name:'边务商议',description:'清河公祭之后，种师中到访，与林昭谈起边地处境与村中后续安排。'}
  ],
  triggers:[
   {id:'ch01-valley-contact',chapter:'ch01',anchor:'军车是斜着倒扣在山谷里的。',unlocks:['place-valley'],source:'第一章 · 被扔进的世界'},
@@ -94,6 +106,20 @@ window.CHRONICLE_DATA = {
   {id:'ch27-qingshui',chapter:'ch27',anchor:'一行人进城之后，赵承毅果然先将他们安置进了县驿。人、马、货都安排得井井有条，连那四十二匹马也另拨了地方圈起来，又专门叫了人送来草料饮水，显见不是仓促起意，而是早有准备。',unlocks:['place-qingshui'],source:'第二十七章 · 驿站灯火'},
   {id:'ch28-liu-wenjun',chapter:'ch28',anchor:'那人四十上下，一身青色官袍，面容清癯，留着三缕长须，正是清水县知县刘文俊。此刻他竟未端坐堂上，而是亲自站在楼梯口候着，一见林昭上来，便笑着迎了两步，伸手便去拉林昭的手。',unlocks:['person-liu-wenjun'],source:'第二十八章 · 楼梯口的东道'},
   {id:'ch29-qinzhou',chapter:'ch29',anchor:'林昭勒住缰绳，眯眼打量着这座大宋西北的门户。他没有急着进城，而是带着众人直奔城东郊的官马场。',unlocks:['place-qinzhou'],source:'第二十九章 · 望见州城'},
-  {id:'ch30-qin-hongying',chapter:'ch30',anchor:'“秦家秦红缨，三十贯卖身葬母”',unlocks:['person-qin-hongying'],source:'第三十章 · 人群中央的姑娘'}
+  {id:'ch30-qin-hongying',chapter:'ch30',anchor:'“秦家秦红缨，三十贯卖身葬母”',unlocks:['person-qin-hongying'],source:'第三十章 · 人群中央的姑娘'},
+  {id:'ch36-zhao-chengyi',chapter:'ch36',anchor:'片刻之后，那十余骑已驰到近前。为首两人勒住战马，后头众骑也纷纷停下。当前一人三十出头，身穿青黑官袍，腰佩长刀，神情精悍，正是清水县尉赵承毅。旁边那人披着半旧札甲，脸膛微黑，肩背宽厚，显然是个边地惯于厮杀的武人。',unlocks:['person-zhao-chengyi'],source:'第三十六章 · 清水县援军赶到'},
+  {id:'ch36-liao-zhong',chapter:'ch36',anchor:'赵承毅深吸了一口气，冲林昭抱拳道：“林公子，这位是清水堡巡检廖仲。我二人得了消息，说此地有大股骑兵厮杀，便立刻带人赶来。没想到是你们。”',unlocks:['person-liao-zhong'],source:'第三十六章 · 清水县援军赶到'},
+  {id:'ch39-zhong-shili',chapter:'ch39',anchor:'没过多久，里头便响起一阵急促脚步声，紧接着，一身便服的种洌便大步迎了出来，远远便笑道：“林兄！你这一趟可算回来了，我还正想着你——”',unlocks:['person-zhong-shili'],source:'第三十九章 · 种府相见'},
+  {id:'ch39-lin-zhong-shili',chapter:'ch39',anchor:'林昭看了他一眼，点头道：“自然信得过种兄。”',unlocks:['relation-lin-zhong-shili'],source:'第三十九章 · 商议秦家'},
+  {id:'ch56-zhong-shizhong',chapter:'ch56',anchor:'种师中坐在主位上，听着下面人回话，脸色始终没有太大变化，只是眉头一点点拧了起来。',unlocks:['person-zhong-shizhong'],source:'第五十六章 · 德顺军帐议'},
+  {id:'ch77-lin-zhong-shizhong',chapter:'ch77',anchor:'“草民林昭，见过使君。”',unlocks:['relation-lin-zhong-shizhong'],source:'第七十七章 · 种师中与林昭'},
+  {id:'ch83-zhao-yi',chapter:'ch83',anchor:'“这位是赵义，一营都指挥使。”',unlocks:['person-zhao-yi'],source:'第八十三章 · 监押厅点名'},
+  {id:'ch83-liu-changshun',chapter:'ch83',anchor:'“这位是刘长顺，现任厢军三营都指挥使。”',unlocks:['person-liu-changshun'],source:'第八十三章 · 监押厅点名'},
+  {id:'ch83-wang-fulin',chapter:'ch83',anchor:'小吏指向那文吏：“这位是王福临，监押厅的书吏，一应文书账目皆由他打理。”',unlocks:['person-wang-fulin'],source:'第八十三章 · 监押厅点名'},
+  {id:'ch83-feng-huchen',chapter:'ch83',anchor:'“这位是军械吏，冯虎臣。营中刀枪甲杖、库房出入，都归他管。”',unlocks:['person-feng-huchen'],source:'第八十三章 · 监押厅点名'},
+  {id:'ch83-liu-houfu',chapter:'ch83',anchor:'“这位是粮草吏，刘厚福。营中粮饷发放、吃用调度，由他经办。”',unlocks:['person-liu-houfu'],source:'第八十三章 · 监押厅点名'},
+  {id:'ch53-qinghe-crossbow',chapter:'ch53',anchor:'“你这次，是真弄出东西来了。”',unlocks:['tech-qinghe-crossbow'],source:'第五十三章 · 新弩经确认可用'},
+  {id:'ch88-lin-monitor',chapter:'ch88',anchor:'但与此同时，也明文维持了他兵马监押的职权。',unlocks:['career-lin-monitor'],source:'第八十八章 · 州里维持监押职权'},
+  {id:'ch88-zhou-fujun',chapter:'ch88',anchor:'朝廷授下进武副尉之后，乡里乡亲再见了他，张口便是“周尉公”。',unlocks:['career-zhou-fujun'],source:'第八十八章 · 周厚德受授进武副尉'}
  ]
 };
